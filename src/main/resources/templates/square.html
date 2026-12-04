@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Квадрат числа</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        form { background: #f4f4f4; padding: 20px; width: 350px; border-radius: 5px; }
+        input { display: block; width: 90%; margin-bottom: 15px; padding: 8px; }
+        button { background: #0066cc; color: white; border: none; padding: 10px 15px; cursor: pointer; }
+        .result { margin-top: 20px; padding: 15px; background: #e9f7ef; border-left: 4px solid #28a745; width: 346px; font-size: 18px; }
+        .error { margin-top: 20px; padding: 15px; background: #fdecea; border-left: 4px solid #dc3545; width: 346px; }
+        a { display: inline-block; margin-top: 20px; text-decoration: none; color: #0066cc; }
+    </style>
+</head>
+<body>
+<h1>Вычисление квадрата числа</h1>
+<form action="/square" method="post">
+    <label>Введите число:</label>
+    <input type="text" name="number" th:value="${number}" required placeholder="Например, 7 или 2.5"/>
+    <button type="submit">Вычислить квадрат</button>
+</form>
+
+<div class="result" th:if="${result != null}">
+    Квадрат числа <strong th:text="${number}"></strong> равен <strong th:text="${result}"></strong>
+</div>
+
+<div class="error" th:if="${error != null}" th:text="${error}"></div>
+
+<a href="/orders">Перейти к форме заказов</a>
+</body>
+</html>
